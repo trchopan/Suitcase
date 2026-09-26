@@ -50,20 +50,64 @@ end
   bind(hyper, 27, "yabai -m window --resize bottom_right:0:-75")
   bind(hyper, 24, "yabai -m window --resize bottom_right:0:75")
 
-  local function focusApp(appName)
-    return string.format([[
-set id (yabai -m query --windows | jq -r '.[] | select(.app | contains("%s")) | .id' | head -n 1)
-if test -n "$id"; and test "$id" != "null"
-    yabai -m window --focus "$id"
-end
-]], appName)
+  local windowSlots = {}
+  local slotKeys = {"a", "s", "d", "w", "e"}
+  local assignmentModal = hs.hotkey.modal.new(hyper, "z")
+
+  function assignmentModal:entered()
+    hs.alert.show("Assign window: a s d w e")
   end
 
-  bind(hyper, "a", focusApp("Ghostty"))
-  bind(hyper, "b", focusApp("Vivaldi"))
-  bind(hyper, "t", focusApp("Telegram"))
-  bind(hyper, "s", focusApp("Slack"))
-  bind(hyper, "e", focusApp("Emacs"))
+  assignmentModal:bind({}, "escape", function()
+    assignmentModal:exit()
+  end)
+
+  for _, key in ipairs(slotKeys) do
+    local slotKey = key
+
+    assignmentModal:bind({}, slotKey, function()
+      assignmentModal:exit()
+      shell.runShell(string.format("%q -m query --windows --window", config.yabai), function(exitCode, stdout)
+        if exitCode ~= 0 then
+          hs.alert.show("Could not query the focused window")
+          return
+        end
+
+        local decoded, window = pcall(hs.json.decode, stdout)
+        if not decoded or not window or not window.id then
+          hs.alert.show("Could not read the focused window")
+          return
+        end
+
+        windowSlots[slotKey] = window.id
+        hs.alert.show(string.format("Assigned %s: %s", slotKey, window.app or window.id))
+      end)
+    end)
+
+    hs.hotkey.bind(hyper, slotKey, function()
+      local windowID = windowSlots[slotKey]
+      if not windowID then
+        hs.alert.show(string.format("No window assigned to %s", slotKey))
+        return
+      end
+
+      local command = string.format([[
+%q -m query --windows --window %d >/dev/null 2>&1
+or exit 2
+%q -m window --focus %d
+]], config.yabai, windowID, config.yabai, windowID)
+
+      shell.runShell(command, function(exitCode)
+        if exitCode == 2 then
+          windowSlots[slotKey] = nil
+          hs.alert.show(string.format("Window assigned to %s no longer exists", slotKey))
+        elseif exitCode ~= 0 then
+          hs.alert.show(string.format("Could not focus window assigned to %s", slotKey))
+        end
+      end)
+    end)
+  end
+
   bind(hyper, "x", "yabai -m window --toggle float")
 end
 
