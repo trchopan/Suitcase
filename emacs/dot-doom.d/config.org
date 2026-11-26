@@ -1,11 +1,4 @@
-#+hugo_base_dir: ~/Sync/chop-ink/
-#+hugo_section: posts/doom.d
-#+hugo_tags: doom emacs config
-#+hugo_custom_front_matter: :cover /ox-hugo/demo-doom_20220131_154814.png
-#+hugo_custom_front_matter: :images /ox-hugo/demo-doom_20220131_154814.png
-
 #+TITLE: Doom Emacs configuration
-#+AUTHOR: Chop Tr (chop.ink)
 #+DATE: <2022-01-26 Wed>
 #+DESCRIPTION: My configuration and note during the awesome journey of getting to know Emacs and Doom Emacs
 #+OPTIONS: toc:1
@@ -226,8 +219,8 @@ Everything from this point on is either in =~/.doom.d/config.el= for configurati
 Some functionality uses this to identify you, e.g. GPG configuration, email clients, file templates and snippets.
 
 #+begin_src emacs-lisp :tangle ./config.el
-(setq user-full-name "Chop Tr (chop.ink)"
-      user-mail-address "chop@chop.ink")
+;; (setq user-full-name "Your Name"
+;;       user-mail-address "your-email@example.com")
 #+end_src
 
 Doom exposes five (optional) variables for controlling fonts in Doom. Here are the three important ones:

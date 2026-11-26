@@ -1,5 +1,5 @@
-(setq user-full-name "Chop Tr (chop.ink)"
-      user-mail-address "chop@chop.ink")
+;; (setq user-full-name "Your Name"
+;;       user-mail-address "your-email@example.com")
 
 (setq doom-theme 'doom-tomorrow-night)
 

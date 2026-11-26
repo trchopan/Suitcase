@@ -9,6 +9,20 @@ vivaldi/backups
 Sync/Sync/*
 !Sync/Sync/dot-stignore
 
+# Local environment and secrets protection
+*.env
+*.env.*
+*.local
+*.local.*
+*.key
+*.pem
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+.gemini/
+.claude/
+
 # OpenCode runtime, daemon credentials, and local integrations
 opencode/dot-config/opencode/service.json
 opencode/dot-config/opencode/herdr-*

@@ -1,9 +1,9 @@
 # This is Git's per-user configuration file.
 [user]
 # Please adapt and uncomment the following lines:
-    name = Chop TRAN
-    email = m@chop.dev
-    signingkey = B1240734D6DFACF8
+# 	name = <Your Name>
+# 	email = <your-email@example.com>
+# 	signingkey = <YOUR_GPG_KEY_ID>
 
 [alias]
     log-graph = log --graph --abbrev-commit --decorate --color --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%ai%C(reset) %C(bold green)(%ar)%C(reset)%C(bold yellow)%d%C(reset)%n''          %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%n'

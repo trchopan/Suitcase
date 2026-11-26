@@ -10,7 +10,7 @@ alias ll="eza -l -g --icons=automatic"
 alias ls="eza --icons=automatic"
 alias klogs="kubectl logs -f --tail 100"
 alias k="kubectl"
-alias sshpihole="ssh -L 8002:localhost:80 ubuntu@aws-tg4-small"
-alias kpflonghorn="k port-forward svc/longhorn-frontend -n longhorn-system 8003:80"
-alias kpfargocd="k port-forward -n argocd svc/argocd-server 8004:443"
 alias python="python3"
+
+# Load machine-local uncommitted aliases if present
+[ -f ~/.zshrc_local ] && source ~/.zshrc_local
