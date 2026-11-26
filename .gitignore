@@ -8,3 +8,13 @@ hammerspoon/dot-hammerspoon/Spoons
 vivaldi/backups
 Sync/Sync/*
 !Sync/Sync/dot-stignore
+
+# OpenCode runtime, daemon credentials, and local integrations
+opencode/dot-config/opencode/service.json
+opencode/dot-config/opencode/herdr-*
+opencode/dot-config/opencode/plugins/herdr-*
+opencode/dot-config/opencode/tui.jsonc
+opencode/dot-config/opencode/node_modules/
+opencode/dot-config/opencode/package.json
+opencode/dot-config/opencode/package-lock.json
+opencode/dot-config/opencode/bun.lock
