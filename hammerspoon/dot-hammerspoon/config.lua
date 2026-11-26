@@ -14,6 +14,17 @@ return {
   nvimSocket = home .. "/.local/share/hammerspoon/nvim.sock",
   maxClipboardBytes = 5 * 1024 * 1024,
   maxClipboardFiles = 100,
+  modelShortcuts = {
+    herdr = home .. "/.local/bin/herdr",
+    queryTimeout = 1,
+    keyDelay = 0.08,
+    pickerDelay = 0.25,
+    searchDelay = 0.15,
+    bindings = {
+      {key = "o", models = {opencode = "gpt-6.1 sol openai", agy = "3.8"}},
+      {key = "p", models = {opencode = "gpt-5.6 luna openai", agy = "4 argon"}},
+    },
+  },
   modifiers = {
     shiftAlt = {"shift", "alt"},
     shiftCtrl = {"shift", "ctrl"},
