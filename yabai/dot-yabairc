@@ -87,5 +87,8 @@ yabai -m rule --add title="Picture in Picture"                       manage=off
 yabai -m rule --add app="Cloudflare WARP"                            manage=off
 yabai -m rule --add app="RustDesk"                                   manage=off
 yabai -m rule --add app="Disk Utility"                               manage=off
+yabai -m rule --add app="Transmission"                               manage=off
+yabai -m rule --add app="NX2Apple"                                   manage=off
+yabai -m rule --add app="netbird-ui"                                 manage=off
 
 echo "yabai configuration loaded.."
