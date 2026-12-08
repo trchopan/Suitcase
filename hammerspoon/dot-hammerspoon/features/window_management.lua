@@ -36,19 +36,23 @@ end
   bind(hyper, "9", "yabai -m window --grid 1:3:2:0:1:1")
 
   bind(shiftAlt, "return", "yabai -m window --swap first")
+  bind(hyper, "j", "yabai -m window --swap next")
+  bind(hyper, "k", "yabai -m window --swap prev")
   bind(hyper, "up", "yabai -m window --move rel:0:-100")
   bind(hyper, "down", "yabai -m window --move rel:0:100")
   bind(hyper, "left", "yabai -m window --move rel:-100:0")
   bind(hyper, "right", "yabai -m window --move rel:100:0")
 
+  bind(hyper, "h", "yabai -m window --display prev")
+  bind(hyper, "l", "yabai -m window --display next")
   bind(shiftAlt, 27, "yabai -m window --resize bottom_right:-75:0")
   bind(shiftAlt, 24, "yabai -m window --resize bottom_right:75:0")
   bind(hyper, 27, "yabai -m window --resize bottom_right:0:-75")
   bind(hyper, 24, "yabai -m window --resize bottom_right:0:75")
 
   local windowSlots = {}
-  local slotKeys = {"a", "s", "d", "h", "j", "k", "l"}
-  local appSlots = {d = "Ghostty", h = "Slack", j = "Telegram", k = "Discord"}
+  local slotKeys = {"a", "s", "d", "f", "c", "v"}
+  local appSlots = {d = "Ghostty", f = "Slack", c = "Telegram", v = "Discord"}
   local browserSlots = {a = "choptr", s = "Works"}
   local browserSettings = "window_management.vivaldi."
   -- Yabai does not expose profiles. Use the last known title to recover a missing ID.
@@ -71,7 +75,6 @@ end
   end
 
   local assignmentModal = hs.hotkey.modal.new(hyper, "z")
-  local moveToNextDisplay = shell.run("yabai -m window --display next")
 
   local function isVivaldiWindow(window)
     return window.app == "Vivaldi" and window.subrole == "AXStandardWindow" and window.level == 0
@@ -228,11 +231,7 @@ end
     hs.hotkey.bind(hyper, slotKey, function()
       local window = windowSlots[slotKey]
       if not window then
-        if slotKey == "l" then
-          moveToNextDisplay()
-        else
-          hs.alert.show(string.format("No window assigned to %s. Refresh with Hyper+z → e", slotKey))
-        end
+        hs.alert.show(string.format("No window assigned to %s. Refresh with Hyper+z → e", slotKey))
         return
       end
 
