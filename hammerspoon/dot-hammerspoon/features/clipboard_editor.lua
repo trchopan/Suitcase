@@ -36,21 +36,27 @@ function M.setup(config)
   local function ensureDirectory()
     hs.fs.mkdir(config.home .. "/.local")
     hs.fs.mkdir(config.home .. "/.local/share")
-    return hs.fs.mkdir(config.clipboardDir) or hs.fs.attributes(config.clipboardDir) ~= nil
+    return hs.fs.mkdir(config.clipboardDir) or hs.fs.attributes(config.clipboardDir, "mode") == "directory"
   end
 
-  local function prune()
+  local function indexedFiles()
     local files = {}
+    local lastIndex = 0
     for filename in hs.fs.dir(config.clipboardDir) do
-      if filename:match("^[%w%-]+%.md$") then
+      local index = tonumber(filename:match("^(%d%d%d%d*)_[%w%-]+%.md$"))
+      if index then
         local path = config.clipboardDir .. "/" .. filename
-        local attributes = hs.fs.attributes(path)
-        if attributes and attributes.mode == "file" then
-          files[#files + 1] = {path = path, modification = attributes.modification or 0}
+        lastIndex = math.max(lastIndex, index)
+        if hs.fs.symlinkAttributes(path, "mode") == "file" then
+          files[#files + 1] = {path = path, index = index}
         end
       end
     end
-    table.sort(files, function(left, right) return left.modification > right.modification end)
+    return files, lastIndex
+  end
+
+  local function prune(files)
+    table.sort(files, function(left, right) return left.index > right.index end)
     for index = config.maxClipboardFiles + 1, #files do os.remove(files[index].path) end
   end
 
@@ -59,24 +65,24 @@ function M.setup(config)
     local slug = content:sub(1, 50):lower():gsub("%s+", "-"):gsub("[^%w%-]", "")
       :gsub("%-+", "-"):gsub("^%-", ""):gsub("%-$", "")
     if slug == "" then slug = "untitled" end
-    local filename = slug .. ".md"
-    local path = config.clipboardDir .. "/" .. filename
-    local collision = 2
-    while hs.fs.attributes(path) do
-      filename = slug .. "-" .. collision .. ".md"
-      path = config.clipboardDir .. "/" .. filename
-      collision = collision + 1
-    end
+    local files, lastIndex = indexedFiles()
+    local index = lastIndex + 1
+    local path = config.clipboardDir .. "/" .. string.format("%03d_%s.md", index, slug)
     local temporaryPath = path .. ".tmp-" .. tostring(math.floor(hs.timer.secondsSinceEpoch() * 1000))
     local file = io.open(temporaryPath, "wb")
     if not file then return nil, "Unable to create clipboard file" end
-    file:write(content)
-    file:close()
+    local written = file:write(content)
+    local closed = file:close()
+    if not written or not closed then
+      discard(temporaryPath)
+      return nil, "Unable to write clipboard file"
+    end
     if not os.rename(temporaryPath, path) then
       os.remove(temporaryPath)
       return nil, "Unable to finalize clipboard file"
     end
-    prune()
+    files[#files + 1] = {path = path, index = index}
+    prune(files)
     return path
   end
 
