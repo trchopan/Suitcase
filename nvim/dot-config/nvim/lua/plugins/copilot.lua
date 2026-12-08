@@ -3,6 +3,11 @@ return {
   cmd = "Copilot",
   build = ":Copilot auth",
   event = "BufReadPost",
+  config = function(_, opts)
+    -- The Copilot server reads XDG_CONFIG_HOME when it starts.
+    opts.server_opts_overrides = { cmd_env = require("mylua.copilot_provider").server_env }
+    require("copilot").setup(opts)
+  end,
   opts = {
     should_attach = function(bufnr)
       if vim.g.copilot_enabled ~= 1 then
