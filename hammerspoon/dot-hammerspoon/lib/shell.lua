@@ -5,11 +5,7 @@ function M.setup(config)
 
   local function runShell(command, onExit)
     local task = hs.task.new(config.fish, onExit, {"-lc", command})
-    if task then
-      task:start()
-      return true
-    end
-    return false
+    return not not (task and task:start())
   end
 
   local function run(command)
